@@ -1,0 +1,20 @@
+services:
+  site:
+    image: nginx:alpine
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - |
+        rm -rf /usr/share/nginx/html/* &&
+        wget -qO- "$${SITE_TARBALL}" | tar xz -C /usr/share/nginx/html --strip-components=1 &&
+        rm -rf /usr/share/nginx/html/deploy &&
+        exec nginx -g 'daemon off;'
+    environment:
+      - SITE_TARBALL=${SITE_TARBALL}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.hxp.rule=Host(`humanexperiencepod.com`) || Host(`www.humanexperiencepod.com`)
+      - traefik.http.routers.hxp.entrypoints=websecure
+      - traefik.http.routers.hxp.tls.certresolver=letsencrypt
+      - traefik.http.services.hxp.loadbalancer.server.port=80
