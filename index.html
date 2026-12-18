@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human Experience podcast</title>
+<meta name="claude:search" content="A one-page website for The Human Experience podcast. Visitors see the real studio with its glowing neon sign, a countdown to the first episode, ways to listen, a host bio, a studio photo gallery, an episode list and an email sign-up. Dark walnut-and-orange look, like a podcast landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0907;--bg2:#1a110c;--ink:#f4eee6;--mute:#bfb2a6;--orange:#d9481f;--gold:#ffc21a;--ice:#9fe6ff;--line:#3a2a20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h2{font:clamp(40px,6.5vw,72px)/.95 Anton,Impact,sans-serif;margin:0 0 20px;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;text-decoration:none;border:2px solid var(--orange);background:var(--orange);color:#140a04;cursor:pointer;font:700 16px Archivo,sans-serif}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(244,238,230,.35)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:88px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:5;background:linear-gradient(rgba(13,9,7,.85),rgba(13,9,7,0))}
+nav .wrap{display:flex;align-items:center;justify-content:flex-end;gap:16px;height:70px}
+.logo{display:block}.logo img{height:44px;width:auto;mix-blend-mode:screen}
+.biglogo{width:min(520px,80%);margin:0 auto 28px;mix-blend-mode:screen}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+@media(max-width:700px){nav ul{display:none}}
+</style>
+<nav><div class="wrap">
+<ul><li><a href="#listen">Listen</a></li><li><a href="#why">Why</a></li><li><a href="#host">Host</a></li><li><a href="#studio">Studio</a></li><li><a href="#signup">Updates</a></li></ul></div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,7,.2) 0%,rgba(13,9,7,.15) 40%,rgba(13,9,7,.92) 78%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:56px}
+.hero h1{font:clamp(76px,15vw,190px)/.86 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;color:#f6efe6}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rule{border:0;border-top:1px solid rgba(244,238,230,.3);margin:26px 0 20px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.soon{font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(15px,2vw,20px)}
+.handle{font-weight:600;font-size:18px;text-decoration:none}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 28px}
+.count div{background:rgba(26,17,12,.75);border:1px solid var(--line);border-radius:12px;padding:12px 6px;width:88px;text-align:center;backdrop-filter:blur(4px)}
+.count b{display:block;font:40px/1 Anton,sans-serif;color:var(--orange)}
+.count span{font-size:13px;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<header class="hero" id="top">
+  <picture><source media="(min-aspect-ratio:5/4)" srcset="img/wide.jpg"><img src="img/hero.jpg" alt="The Human Experience neon sign glowing above the studio table"></picture>
+  <div class="wrap">
+    <h1 class="vh">The Human Experience podcast</h1>
+    <div class="meta"><span class="soon" id="dateline">Episode 1 · January 4, 2027</span><a class="handle" href="https://www.instagram.com/human_experience_pod/">@human_experience_pod</a></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="ctas"><a class="btn" href="#signup">Get notified</a><a class="btn ghost" href="#why">Why this podcast</a></div>
+  </div>
+</header>
+
+<style>
+#listen{padding:36px 0;border-block:1px solid var(--line);background:var(--bg2)}
+#listen .wrap{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;justify-content:space-between}
+#listen p{margin:0;font:28px Anton,sans-serif;text-transform:uppercase}
+.plat{display:flex;gap:10px;flex-wrap:wrap}
+.plat a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.plat a:hover{border-color:var(--orange)}
+.plat i{width:10px;height:10px;border-radius:50%}
+</style>
+<section id="listen"><div class="wrap">
+  <p>Listen &amp; subscribe</p>
+  <div class="plat">
+    <a href="#"><i style="background:#1ed760"></i>Spotify</a>
+    <a href="#"><i style="background:#b150e2"></i>Apple Podcasts</a>
+    <a href="#"><i style="background:#ff2a2a"></i>YouTube</a>
+    <a href="https://www.instagram.com/human_experience_pod/"><i style="background:#e1306c"></i>Instagram</a>
+  </div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
+.video{position:relative;display:block;aspect-ratio:16/10;border-radius:16px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}
+.video img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.6)}
+.play{position:absolute;inset:0;margin:auto;width:86px;height:86px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 0 40px rgba(217,72,31,.7)}
+.play::after{content:"";border-left:26px solid #140a04;border-block:16px solid transparent;margin-left:6px}
+.video span{position:absolute;left:18px;bottom:14px;font-weight:700}
+.why p{color:var(--mute);margin:0 0 16px}
+.why p strong{color:var(--ink)}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section id="why"><div class="wrap why">
+  <a class="video" href="#" aria-label="Watch: Why I'm starting this podcast"><img src="img/sign.jpg" alt="" loading="lazy"><div class="play"></div><span>Why I'm starting The Human Experience</span></a>
+  <div>
+    <h2>Why this podcast</h2>
+    <p>Most of us look fine from the outside. Leaders, parents, friends — the people everyone leans on — are often carrying more than anyone knows.</p>
+    <p><strong>The Human Experience</strong> is a seat at the table to say the quiet part out loud: real stories, real struggles, and the faith and friendships that keep us going.</p>
+    <a class="btn ghost" href="#">Watch the full video</a>
+  </div>
+</div></section>
+
+<style>
+#host{background:var(--bg2);border-block:1px solid var(--line)}
+.host{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:center}
+.host figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5}
+.host figure img{width:100%;height:100%;object-fit:cover}
+.host p{color:var(--mute);margin:0 0 16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:600}
+@media(max-width:860px){.host{grid-template-columns:minmax(0,1fr);gap:32px}.host figure{aspect-ratio:4/3}}
+</style>
+<section id="host"><div class="wrap host">
+  <figure><img src="img/josh.jpg" alt="Josh Crawford at the studio table under The Human Experience neon sign" loading="lazy" style="object-position:65% 30%"></figure>
+  <div>
+    <h2>Meet your host</h2>
+    <p>Josh Crawford grew up in Greenfield, Tennessee, spent most of his life in Weakley County, and now serves as Chief of Staff at Overflow Church in McKenzie.</p>
+    <p>He's helped plant a church, built teams, and learned firsthand that the people holding everything together need someone holding them too. That's the conversation he wants to have — two chairs, one table, nothing to perform.</p>
+    <div class="facts"><span>McKenzie, TN</span><span>Chief of Staff, Overflow Church</span><span>Husband &amp; dad</span></div>
+  </div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:8px}
+.gal img{flex:0 0 min(78vw,380px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;scroll-snap-align:start}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.galhead p{color:var(--mute);margin:0 0 20px;max-width:460px}
+.arrows{display:flex;gap:8px;margin-bottom:20px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="studio"><div class="wrap">
+  <div class="galhead"><div><h2>The studio</h2><p>Walnut slats, two chairs and a sign that never stops glowing. Every episode is recorded right here.</p></div>
+  <div class="arrows"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Studio photos">
+    <img src="img/room.jpg" alt="The full studio with two chairs, table and neon sign" loading="lazy">
+    <img src="img/poster.jpg" alt="Just Human coming soon graphic" loading="lazy">
+    <img src="img/sign.jpg" alt="Close-up of the neon sign over the table" loading="lazy">
+    <img src="img/chairs.jpg" alt="Studio chairs from the side" loading="lazy">
+    <img src="img/hero.jpg" alt="The sign glowing in the dark studio" loading="lazy">
+  </div>
+</div></section>
+
+<style>
+#episodes{background:var(--bg2);border-block:1px solid var(--line)}
+.eps{display:grid;gap:14px}
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 22px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ep b{font:44px/1 Anton,sans-serif;color:var(--orange);width:64px}
+.ep h3{margin:0;font-size:20px}.ep p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ep .tag{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--orange);color:#140a04;white-space:nowrap}
+.ep.later{opacity:.55;border-style:dashed}.ep.later .tag{background:var(--line);color:var(--ink)}
+@media(max-width:560px){.ep{grid-template-columns:auto minmax(0,1fr)}.ep .tag{grid-column:2;justify-self:start}}
+</style>
+<section id="episodes"><div class="wrap">
+  <h2>Episodes</h2>
+  <div class="eps">
+    <div class="ep"><b>01</b><div><h3>Episode 1</h3><p>Premieres January 4, 2027</p></div><span class="tag">Coming soon</span></div>
+    <div class="ep later"><b>02</b><div><h3>More on the way</h3><p>New episodes after launch</p></div><span class="tag">Stay tuned</span></div>
+  </div>
+</div></section>
+
+<style>
+#signup{text-align:center;background:radial-gradient(ellipse 60% 90% at 50% 100%,rgba(217,72,31,.22),var(--bg) 70%)}
+#signup p{color:var(--mute);max-width:520px;margin:0 auto 26px}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:540px;margin:0 auto}
+input{flex:1 1 240px;min-height:50px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 20px;font:16px Archivo,sans-serif}
+#ok{margin-top:16px;color:var(--gold);font-weight:600;min-height:1.6em}
+</style>
+<section id="signup"><div class="wrap">
+  <img class="biglogo" src="img/logo.png" alt="" loading="lazy">
+  <h2>Pull up a chair</h2>
+  <p>Drop your email and we'll let you know the moment episode one goes live.</p>
+  <form id="f"><input id="email" type="email" required placeholder="you@email.com" aria-label="Email address"><button class="btn" type="submit">Notify me</button></form>
+  <div id="ok" aria-live="polite"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+</style>
+<footer><div class="wrap"><a class="logo" href="#top"><img src="img/logo.png" alt="The Human Experience"></a><span><a href="https://www.instagram.com/human_experience_pod/">@human_experience_pod</a></span></div></footer>
+
+<script>
+{
+  const launch = new Date(2027, 0, 4, 6, 0, 0);
+  const box = document.getElementById('count');
+  const tick = () => {
+    const s = Math.max(0, Math.floor((launch - new Date()) / 1000));
+    if (s === 0) { box.innerHTML = ''; document.getElementById('dateline').textContent = 'Episode 1 · Out now'; return; }
+    const parts = [[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'minutes'],[s%60,'seconds']];
+    box.innerHTML = parts.map(([v,l]) => `<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+  };
+  tick(); setInterval(tick, 1000);
+  const gal = document.getElementById('gal');
+  const step = d => gal.scrollBy({left: d * gal.firstElementChild.clientWidth, behavior: 'smooth'});
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('ok').textContent = "You're on the list. See you January 4.";
+    e.target.reset();
+  });
+}
+</script>
+</body>
+</html>
