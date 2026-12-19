@@ -89,17 +89,18 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 .play{position:absolute;inset:0;margin:auto;width:86px;height:86px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 0 40px rgba(217,72,31,.7)}
 .play::after{content:"";border-left:26px solid #140a04;border-block:16px solid transparent;margin-left:6px}
 .video span{position:absolute;left:18px;bottom:14px;font-weight:700}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .why p{color:var(--mute);margin:0 0 16px}
 .why p strong{color:var(--ink)}
 @media(max-width:860px){.why{grid-template-columns:minmax(0,1fr);gap:32px}}
 </style>
 <section id="why"><div class="wrap why">
-  <a class="video" href="https://www.youtube.com/@human_experience_pod" aria-label="Watch: Why I'm starting this podcast"><img src="img/sign.jpg" alt="" loading="lazy"><div class="play"></div><span>Why I'm starting The Human Experience</span></a>
+  <a class="video" id="vid" href="https://www.youtube.com/watch?v=xLjD41LqSd4" aria-label="Watch: Why I'm starting this podcast"><img src="img/sign.jpg" alt="" loading="lazy"><div class="play"></div><span>Why I'm starting The Human Experience</span></a>
   <div>
     <h2>Why this podcast</h2>
     <p>Most of us look fine from the outside. Leaders, parents, friends — the people everyone leans on — are often carrying more than anyone knows.</p>
     <p><strong>The Human Experience</strong> is a seat at the table to say the quiet part out loud: real stories, real struggles, and the faith and friendships that keep us going.</p>
-    <a class="btn ghost" href="https://www.youtube.com/@human_experience_pod">Watch on YouTube</a>
+    <a class="btn ghost" href="https://www.youtube.com/watch?v=xLjD41LqSd4">Watch on YouTube</a>
   </div>
 </div></section>
 
@@ -198,6 +199,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  const vid = document.getElementById('vid');
+  if (/humanexperiencepod\.com$/.test(location.hostname)) vid.addEventListener('click', e => {
+    e.preventDefault();
+    vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/xLjD41LqSd4?autoplay=1&rel=0" title="Why I\'m starting The Human Experience" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
   document.getElementById('f').addEventListener('submit', e => {
     e.preventDefault();
     document.getElementById('ok').textContent = "You're on the list. See you January 4.";
