@@ -179,14 +179,13 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 #signup p{color:var(--mute);max-width:520px;margin:0 auto 26px}
 form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:540px;margin:0 auto}
 input{flex:1 1 240px;min-height:50px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 20px;font:16px Archivo,sans-serif}
-#ok{margin-top:16px;color:var(--gold);font-weight:600;min-height:1.6em}
+#jf iframe{width:100%;max-width:540px;height:380px;border:0;display:block;margin:0 auto;background:transparent}
 </style>
 <section id="signup"><div class="wrap">
   <img class="biglogo" src="img/logo.png" alt="" loading="lazy">
   <h2>Pull up a chair</h2>
-  <p>Drop your email and we'll let you know the moment episode one goes live.</p>
-  <form id="f"><input id="email" type="email" required placeholder="you@email.com" aria-label="Email address"><button class="btn" type="submit">Notify me</button></form>
-  <div id="ok" aria-live="polite"></div>
+  <p>Drop your email to hear about new episodes and what's coming next.</p>
+  <div id="jf"><a class="btn" href="https://form.jotform.com/263623845569066">Get updates</a></div>
 </div></section>
 
 <style>
@@ -216,11 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     e.preventDefault();
     vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/xLjD41LqSd4?autoplay=1&rel=0" title="Why I\'m starting The Human Experience" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
-  document.getElementById('f').addEventListener('submit', e => {
-    e.preventDefault();
-    document.getElementById('ok').textContent = "You're on the list. See you January 4.";
-    e.target.reset();
-  });
+  if (/humanexperiencepod\.com$/.test(location.hostname)) document.getElementById('jf').innerHTML = '<iframe src="https://form.jotform.com/263623845569066" title="Get updates from The Human Experience" loading="lazy"></iframe>';
 }
 </script>
 </body>
